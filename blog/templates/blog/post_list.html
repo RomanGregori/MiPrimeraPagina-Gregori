@@ -1,0 +1,18 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Lista de Posts{% endblock %}
+
+{% block content %}
+<h2>Lista de Posts</h2>
+<ul>
+    {% for post in posts %}
+    <li>
+        <a href="{% url 'post_detail' post.id %}">{{ post.titulo }}</a>
+        - Autor: {{ post.autor.nombre }}
+        - Categoría: {{ post.categoria.nombre }}
+    </li>
+    {% empty %}
+    <li>No hay posts aún.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

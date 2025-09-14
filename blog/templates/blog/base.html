@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Mi Primera Página{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>Proyecto3</h1>
+        <nav>
+            <a href="{% url 'post_list' %}">Inicio</a> |
+            <a href="{% url 'autor_form' %}">Agregar Autor</a> |
+            <a href="{% url 'categoria_form' %}">Agregar Categoría</a> |
+            <a href="{% url 'post_form' %}">Agregar Post</a> |
+            <a href="{% url 'buscar_post' %}">Buscar Post</a>
+        </nav>
+        <hr>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

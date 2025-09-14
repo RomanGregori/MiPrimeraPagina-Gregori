@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog</title>
+</head>
+<body>
+    <h1>Bienvenido al Blog</h1>
+
+    <h2>Posts recientes</h2>
+    <ul>
+        {% for post in posts %}
+            <li>
+                <a href="{% url 'post_detail' post.id %}">{{ post.titulo }}</a>
+                - Autor: {{ post.autor.nombre }}
+                - Categoría: {{ post.categoria.nombre }}
+            </li>
+        {% empty %}
+            <li>No hay posts aún.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Crear nuevo contenido</h2>
+    <ul>
+        <li><a href="{% url 'autor_form' %}">Crear Autor</a></li>
+        <li><a href="{% url 'categoria_form' %}">Crear Categoría</a></li>
+        <li><a href="{% url 'post_form' %}">Crear Post</a></li>
+    </ul>
+</body>
+</html>

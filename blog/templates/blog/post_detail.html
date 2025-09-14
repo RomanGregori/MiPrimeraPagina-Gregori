@@ -1,0 +1,11 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ post.titulo }}{% endblock %}
+
+{% block content %}
+<h2>{{ post.titulo }}</h2>
+<p>{{ post.contenido }}</p>
+<p><strong>Autor:</strong> {{ post.autor.nombre }}</p>
+<p><strong>Categoría:</strong> {{ post.categoria.nombre }}</p>
+<a href="{% url 'post_list' %}">Volver al inicio</a>
+{% endblock %}

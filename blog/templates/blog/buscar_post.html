@@ -1,0 +1,25 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Buscar Post{% endblock %}
+
+{% block content %}
+<h2>Buscar Post</h2>
+<form method="get">
+    <input type="text" name="q" placeholder="Ingrese palabra clave..." value="{{ request.GET.q }}">
+    <button type="submit">Buscar</button>
+</form>
+
+{% if posts %}
+<ul>
+    {% for post in posts %}
+    <li>
+        <a href="{% url 'post_detail' post.id %}">{{ post.titulo }}</a>
+        - Autor: {{ post.autor.nombre }}
+        - Categoría: {{ post.categoria.nombre }}
+    </li>
+    {% endfor %}
+</ul>
+{% elif request.GET.q %}
+<p>No se encontraron posts.</p>
+{% endif %}
+{% endblock %}
