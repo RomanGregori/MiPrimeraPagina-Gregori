@@ -1,9 +1,9 @@
 # Python
-*.pyc
 __pycache__/
+*.py[cod]
 *.pyo
 *.pyd
-*.sqlite3
+*.pyc
 
 # Virtualenv
 venv/
@@ -12,6 +12,21 @@ env/
 
 # Django
 *.log
+*.pot
+*.pyc
+*.sqlite3
 db.sqlite3
 media/
 staticfiles/
+*.mo
+*.swp
+*.DS_Store
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Git
+*.orig
